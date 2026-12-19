@@ -1,0 +1,12 @@
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+backend/data
+backend/data_eval
+backend/.env
+.git
+docs/screenshots
+**/.DS_Store

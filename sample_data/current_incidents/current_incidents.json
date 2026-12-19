@@ -1,0 +1,75 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Open incidents used to populate the demo dashboard. They are not part of the knowledge base because they are not yet resolved.",
+  "incidents": [
+    {
+      "incident_id": "INC-1001",
+      "title": "Oracle Database Connection Timeout",
+      "description": "Order Management service intermittently fails to open connections to ORDERSDB with ORA-12170 TNS connect timeout occurred. Started around 07:30 after the morning traffic ramp-up.",
+      "symptoms": ["ORA-12170 on new connections", "Intermittent failures", "Started during traffic ramp-up"],
+      "application": "Order Management",
+      "environment": "Production",
+      "severity": "High",
+      "category": "Database",
+      "error_codes": ["ORA-12170"],
+      "assigned_team": "Database Operations",
+      "status": "Open",
+      "created_at": "2026-12-14T07:42:00"
+    },
+    {
+      "incident_id": "INC-1002",
+      "title": "Payment API Failure",
+      "description": "API gateway returns HTTP 504 for a subset of /payments/capture requests. Payment success rate is 91 percent against a normal 98 percent.",
+      "symptoms": ["HTTP 504 on /payments/capture", "Payment success rate 91 percent"],
+      "application": "Payment Processing",
+      "environment": "Production",
+      "severity": "Critical",
+      "category": "Application",
+      "error_codes": ["HTTP-504"],
+      "assigned_team": "Payments Support",
+      "status": "Investigating",
+      "created_at": "2026-12-15T16:10:00"
+    },
+    {
+      "incident_id": "INC-1003",
+      "title": "High Memory Utilization",
+      "description": "Customer Portal containers show memory utilization above 92 percent for 30 minutes and frequent full GC pauses.",
+      "symptoms": ["Memory above 92 percent", "Frequent full GC", "Latency spikes"],
+      "application": "Customer Portal",
+      "environment": "Production",
+      "severity": "High",
+      "category": "Infrastructure",
+      "error_codes": [],
+      "assigned_team": "Application Support",
+      "status": "Open",
+      "created_at": "2026-12-16T11:25:00"
+    },
+    {
+      "incident_id": "INC-1004",
+      "title": "Application Response Time Increased",
+      "description": "Reporting Service p95 response time increased from 1.2 seconds to 6 seconds since yesterday's release.",
+      "symptoms": ["p95 latency 6 seconds", "Started after release"],
+      "application": "Reporting Service",
+      "environment": "Production",
+      "severity": "Medium",
+      "category": "Application",
+      "error_codes": [],
+      "assigned_team": "Application Support",
+      "status": "Investigating",
+      "created_at": "2026-12-17T09:05:00"
+    },
+    {
+      "incident_id": "INC-1005",
+      "title": "Scheduled Job Failure",
+      "description": "The Finance Settlement Batch nightly job failed at 02:55. The job log shows ORA-01652 unable to extend temp segment.",
+      "symptoms": ["Job status FAILED", "ORA-01652 unable to extend temp segment"],
+      "application": "Finance Settlement Batch",
+      "environment": "Production",
+      "severity": "High",
+      "category": "Batch",
+      "error_codes": ["ORA-01652"],
+      "assigned_team": "Batch Operations",
+      "status": "Open",
+      "created_at": "2026-12-18T03:05:00"
+    }
+  ]
+}

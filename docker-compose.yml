@@ -1,0 +1,53 @@
+# One-command deployment of the AI Incident Resolution Agent.
+#
+#   Ollama already running on the host (recommended on macOS - uses the Apple GPU):
+#     docker compose up -d --build
+#
+#   Everything in containers, including Ollama (Linux / cloud VM):
+#     OLLAMA_BASE_URL=http://ollama:11434 docker compose --profile ollama up -d --build
+#     docker compose exec ollama ollama pull llama3.1:8b
+#     docker compose exec ollama ollama pull nomic-embed-text
+#
+# UI: http://localhost:8080    API docs: http://localhost:8000/docs
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: incident-agent-api:1.0.0
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LLM_MODEL:-llama3.1:8b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      APP_ENV: ${APP_ENV:-production}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - agent-data:/data
+    ports:
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: frontend
+    image: incident-agent-web:1.0.0
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+volumes:
+  agent-data:
+  ollama-models:

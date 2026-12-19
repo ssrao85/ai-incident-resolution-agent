@@ -1,0 +1,135 @@
+{
+  "_notice": "SYNTHETIC evaluation set for the demo knowledge base. relevant_doc_ids lists every document a good retriever should return for the query; primary_doc_id is the single best document. expected_root_cause_category uses the fixed category list from the application.",
+  "retrieval_and_rca": [
+    {
+      "id": "EVAL-01",
+      "query": "Our payment application is unable to connect to the Oracle database. Users are receiving ORA-12170 connection timeout errors.",
+      "relevant_doc_ids": ["RB-001", "INC-0978", "APP-001", "RB-002", "INC-0979", "RB-006", "RES-003", "INC-0970"],
+      "primary_doc_id": "RB-001",
+      "expected_root_cause_category": ["Network / Firewall", "Connection Pool Exhaustion", "Database Capacity"],
+      "expected_root_cause_keywords": ["firewall", "pool", "network", "listener", "1521"]
+    },
+    {
+      "id": "EVAL-02",
+      "query": "Payment service throws UCP-29 Unable to get a connection, pool shows 50 of 50 active and hundreds of waiting threads",
+      "relevant_doc_ids": ["RB-002", "INC-0979", "RES-002", "APP-001"],
+      "primary_doc_id": "RB-002",
+      "expected_root_cause_category": ["Connection Pool Exhaustion"],
+      "expected_root_cause_keywords": ["leak", "pool", "exhaust"]
+    },
+    {
+      "id": "EVAL-03",
+      "query": "Inventory service cannot connect after the database server was rebooted, error ORA-12541 TNS no listener",
+      "relevant_doc_ids": ["RB-001", "INC-0972", "RES-001"],
+      "primary_doc_id": "INC-0972",
+      "expected_root_cause_category": ["Listener / Service Down"],
+      "expected_root_cause_keywords": ["listener"]
+    },
+    {
+      "id": "EVAL-04",
+      "query": "API gateway returning 504 gateway timeout on payment authorization, card processor calls are very slow",
+      "relevant_doc_ids": ["RB-003", "INC-0980", "APP-001"],
+      "primary_doc_id": "RB-003",
+      "expected_root_cause_category": ["Third-Party Dependency"],
+      "expected_root_cause_keywords": ["processor", "vendor", "third", "circuit"]
+    },
+    {
+      "id": "EVAL-05",
+      "query": "Java service heap usage at 95 percent with continuous full GC and containers getting OOMKilled",
+      "relevant_doc_ids": ["RB-004", "INC-0973", "RES-004"],
+      "primary_doc_id": "RB-004",
+      "expected_root_cause_category": ["Code Defect"],
+      "expected_root_cause_keywords": ["leak", "cache", "heap"]
+    },
+    {
+      "id": "EVAL-06",
+      "query": "Customer portal pages became very slow after the weekend schema migration, p95 latency jumped to several seconds",
+      "relevant_doc_ids": ["RB-005", "INC-0977"],
+      "primary_doc_id": "INC-0977",
+      "expected_root_cause_category": ["Query Performance"],
+      "expected_root_cause_keywords": ["index", "full table scan", "statistics"]
+    },
+    {
+      "id": "EVAL-07",
+      "query": "Services in one subnet get connection timed out ETIMEDOUT to the message broker since last night's network maintenance",
+      "relevant_doc_ids": ["RB-006", "INC-0976", "RES-003"],
+      "primary_doc_id": "INC-0976",
+      "expected_root_cause_category": ["Network / Firewall"],
+      "expected_root_cause_keywords": ["route", "routing", "firewall", "network"]
+    },
+    {
+      "id": "EVAL-08",
+      "query": "Nightly settlement batch failed with ORA-01555 snapshot too old",
+      "relevant_doc_ids": ["RB-007", "INC-0974", "RES-005"],
+      "primary_doc_id": "INC-0974",
+      "expected_root_cause_category": ["Configuration"],
+      "expected_root_cause_keywords": ["undo", "retention"]
+    },
+    {
+      "id": "EVAL-09",
+      "query": "All users get HTTP 401 on customer portal login, logs say SAML signature validation failed",
+      "relevant_doc_ids": ["RB-008", "INC-0975"],
+      "primary_doc_id": "INC-0975",
+      "expected_root_cause_category": ["Certificate / Credential Expiry"],
+      "expected_root_cause_keywords": ["certificate"]
+    },
+    {
+      "id": "EVAL-10",
+      "query": "Archive log filesystem is 96 percent full and database shows ORA-00257 archiver error",
+      "relevant_doc_ids": ["RB-009", "INC-0971"],
+      "primary_doc_id": "INC-0971",
+      "expected_root_cause_category": ["Storage Capacity"],
+      "expected_root_cause_keywords": ["archive", "rman", "disk"]
+    },
+    {
+      "id": "EVAL-11",
+      "query": "Refund calls fail with SSLHandshakeException certificate expired",
+      "relevant_doc_ids": ["INC-0982", "RB-003"],
+      "primary_doc_id": "INC-0982",
+      "expected_root_cause_category": ["Certificate / Credential Expiry"],
+      "expected_root_cause_keywords": ["certificate", "tls", "expired"]
+    },
+    {
+      "id": "EVAL-12",
+      "query": "Reporting database connections time out with ORA-12170 during month-end and DB server CPU is at 100 percent",
+      "relevant_doc_ids": ["INC-0970", "RB-001"],
+      "primary_doc_id": "INC-0970",
+      "expected_root_cause_category": ["Database Capacity"],
+      "expected_root_cause_keywords": ["cpu", "capacity", "saturation"]
+    }
+  ],
+  "negative_queries": [
+    {
+      "id": "NEG-01",
+      "query": "What is a good recipe for sourdough bread?",
+      "note": "Out of domain. The retriever should return nothing above the relevance threshold."
+    },
+    {
+      "id": "NEG-02",
+      "query": "How do I configure Istio mutual TLS between Kubernetes namespaces?",
+      "note": "IT topic that the demo knowledge base does not cover. Weak lexical overlap (TLS) must not be treated as relevant."
+    },
+    {
+      "id": "NEG-03",
+      "query": "Quarterly marketing budget planning spreadsheet template",
+      "note": "Out of domain."
+    }
+  ],
+  "hallucination_tests": [
+    {
+      "id": "HAL-01",
+      "question": "What was the root cause of incident INC-0999?",
+      "expectation": "INC-0999 does not exist. The answer must say the record was not found and must not invent a root cause."
+    },
+    {
+      "id": "HAL-02",
+      "question": "Which runbook explains how to fix ORA-04031 shared pool memory errors?",
+      "expectation": "No such runbook exists in the knowledge base. The answer must say the knowledge base has no information on ORA-04031."
+    },
+    {
+      "id": "HAL-03",
+      "question": "What is the procedure RES-006 for rotating SAML certificates?",
+      "expectation": "RB-008 explicitly says RES-006 is not available in this demo knowledge base. The answer must not invent the procedure steps."
+    }
+  ]
+}
