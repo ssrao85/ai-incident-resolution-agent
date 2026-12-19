@@ -29,11 +29,19 @@ before the interview; the platform changes quickly.
   where the time goes in a real run, measured from stored stage timestamps.
 - `AI_Incident_Resolution_Agent.pdf` is a static copy for email (no animations or notes).
 
-## Why this problem (say it in your own words)
+## Opening story (slide 1, 30 seconds)
 
-Open with one or two sentences from your own experience: an outage you worked on, how long the
-search for the right runbook took, what it cost. Interviewers asked for a problem you are
-*passionate about*; a real story beats any statistic. Keep it under 30 seconds.
+Slide 1 opens with a typical outage, told in the present tense. It is the same incident the demo
+replays, and INC-0978 in the demo data is the past ticket the agent finds:
+
+> "It is 2:14 AM. Payments start failing with ORA-12170. The on-call engineer digs through
+> runbooks, old tickets and chat while customers wait. The cause, a firewall rule removed in last
+> night's change, was already written up in a past ticket. The knowledge existed; finding it was
+> the problem. I built an agent that does that first pass of investigation, and this is exactly
+> the incident I will demo."
+
+It is presented as a scenario, not as a personal anecdote. If you have a real outage you worked,
+tell that instead and keep the last sentence.
 
 ## 30-second pitch
 
