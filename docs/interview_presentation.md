@@ -7,17 +7,27 @@ around the five topics the assignment asks for, in a 15-minute slot.
 
 | Time | Slide(s) | Topic (assignment wording) | Key message |
 |---|---|---|---|
-| 0:00–2:00 | 1–3 | **The Problem** | Incident triage burns the first 30–60 minutes of every outage on searching, not fixing. |
-| 2:00–5:00 | 4–7 | **Your Solution** — architecture, tools, why | One LangGraph agent; hybrid RAG; *the LLM proposes, code decides*; human approval. |
-| 5:00–11:00 | 8–12 | **Live Demo** | Report → grounded investigation → follow-up → approve → resolved on the dashboard. |
-| 11:00–13:00 | 13–14 | **Challenges & Learnings** | Measured, not anecdotal: what failed, what fixed it, what is still open. |
-| 13:00–15:00 | 15–18 | **The Vision** — DataRobot customer, scale, productize | Same pattern, deployed and governed on DataRobot, for any "triage-then-act" workflow. |
+| 0:00–2:00 | 1–4 | **The Problem** | Incident triage burns the first 30–60 minutes of every outage on searching, not fixing. |
+| 2:00–5:00 | 5–10 | **Your Solution** — architecture, tools, why | One LangGraph agent; hybrid RAG; *the LLM proposes, code decides*; human approval. |
+| 5:00–11:00 | 11–15 | **Live Demo** | Report → grounded investigation → follow-up → approve → resolved on the dashboard. |
+| 11:00–13:00 | 16–17 | **Challenges & Learnings** | Measured, not anecdotal: what failed, what fixed it, what is still open. |
+| 13:00–15:00 | 18–21 | **The Vision** — DataRobot customer, scale, productize | Same pattern, deployed and governed on DataRobot, for any "triage-then-act" workflow. |
 
-Start the first chat message **at 4:30, while still on the architecture slide** — an investigation
+Start the first chat message **at 4:30, while on the architecture or real-run slide** — an investigation
 takes ~60 s on a laptop, so it finishes as you switch to the demo.
 
 Verify the product names on the Vision slides against DataRobot's current documentation the day
 before the interview; the platform changes quickly.
+
+## Deck notes
+
+- 21 slides. Every slide fades in, and 19 slides build their content automatically (no clicks needed),
+  so the deck also works when reviewers open it without you. Run it in PowerPoint Slide Show
+  (Keynote and Google Slides may play them differently or not at all).
+- Slide 2 is the one-page summary mapped to the assignment's five topics. Slide 5 explains why this
+  is an agent (perceive, remember, use tools, reason, act with approval, self-check). Slide 9 shows
+  where the time goes in a real run, measured from stored stage timestamps.
+- `AI_Incident_Resolution_Agent.pdf` is a static copy for email (no animations or notes).
 
 ## Why this problem (say it in your own words)
 
@@ -68,7 +78,7 @@ classification, approval enforcement and the simulator are deterministic code.
 6. If time is left: Knowledge Base search for *"sourdough recipe"* → no results ("it says I
    don't know").
 
-**Backup:** if the model is slow or the laptop misbehaves, step through slides 9–12, which
+**Backup:** if the model is slow or the laptop misbehaves, step through slides 12–15, which
 show the same flow with real screenshots, and keep talking. Never wait in silence.
 
 ## Full 10-step demo (≈ 12 minutes, for a longer session)
@@ -142,7 +152,7 @@ benchmark):
 - **Local models.** Incident data often contains hostnames and customer impact; keeping inference
   local avoids sending it to a third party. The model is configurable.
 
-## Challenges & learnings (slides 13–14)
+## Challenges & learnings (slides 16–17)
 
 | Challenge | What I saw | What fixed it | Learning |
 |---|---|---|---|
@@ -155,7 +165,7 @@ benchmark):
 Three takeaways to say out loud: **(1) the LLM proposes, code decides; (2) evaluate retrieval and
 the agent separately; (3) human approval is a design feature, not a limitation.**
 
-## The Vision — a DataRobot customer (slides 15–17)
+## The Vision — a DataRobot customer (slides 18–20)
 
 **The pattern generalises.** This agent is *triage → retrieve evidence → reason with citations →
 propose an action → human approves → act → verify*. The same loop fits many DataRobot customer
